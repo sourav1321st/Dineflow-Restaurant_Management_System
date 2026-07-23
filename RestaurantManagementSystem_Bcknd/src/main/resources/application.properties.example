@@ -1,0 +1,33 @@
+spring.application.name=RestaurantManagementSystem_Bcknd
+
+# Server Port
+server.port= [Enter a port number here]
+
+# MySQL Database Connection
+spring.datasource.url=jdbc:mysql://localhost:3306/dineflowdb
+spring.datasource.username= [Put the username of you database here.]
+spring.datasource.password= [Put your database Password here.]
+
+# MySQL Driver
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# Hibernate Configuration
+spring.jpa.hibernate.ddl-auto=update
+
+# Show SQL Queries
+spring.jpa.show-sql=true
+
+# Format SQL
+spring.jpa.properties.hibernate.format_sql=true
+
+# MySQL Dialect
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+#
+#spring.security.user.name= [SpringSecurity User name here]
+#spring.security.user.password= [SpringSecurity Password here]
+
+#security jwt secreteKeys
+jwt.secret=[YourSuperSecretKeyThatIsAtLeast32CharactersLong]
+jwt.expiration=86400000
+
+logging.level.org.springframework.security=TRACE
