@@ -15,6 +15,5 @@ public interface CategoryRepository extends JpaRepository<Category,Long> {
     //SELECT * FROM categories WHERE id = ? AND restaurant_id = ?;
     Optional<Category> findByIdAndRestaurant(Long id, Restaurant restaurant);
 
-    //SELECT COUNT(*) FROM categories WHERE name = 'Pizza' AND restaurant_id = 1;
-    Boolean existByNameAndRestaurant(String name, Restaurant restaurant);
+    Boolean existsByNameAndRestaurant(String name, Restaurant restaurant);
 }

@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Builder
 public class CategoryResponse {
-    private String id;
+    private Long id;
 
     private String name;
 

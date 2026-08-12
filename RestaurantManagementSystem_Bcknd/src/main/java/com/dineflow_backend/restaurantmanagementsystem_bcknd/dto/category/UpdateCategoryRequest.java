@@ -14,5 +14,5 @@ public class UpdateCategoryRequest {
     private String name;
 
     @Size(max = 100,message = "Cannot exceed more than 100 characters")
-    private String Description;
+    private String description;
 }
