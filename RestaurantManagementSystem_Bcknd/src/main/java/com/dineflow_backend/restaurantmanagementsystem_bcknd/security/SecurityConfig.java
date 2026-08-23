@@ -33,7 +33,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/api/restaurants/register",
-                                "/api/restaurants/login"
+                                "/api/restaurants/login",
+                                "/api/qr-codes/resolve/**",
+                                "/error"
                         ).permitAll()
 
                         .anyRequest().authenticated()
