@@ -35,6 +35,7 @@ public class SecurityConfig {
                                 "/api/restaurants/register",
                                 "/api/restaurants/login",
                                 "/api/qr-codes/resolve/**",
+                                "/api/public/menu/**",
                                 "/error"
                         ).permitAll()
 

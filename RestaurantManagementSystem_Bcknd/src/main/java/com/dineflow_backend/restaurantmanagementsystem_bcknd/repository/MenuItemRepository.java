@@ -8,9 +8,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
 
+
 public interface MenuItemRepository extends JpaRepository<MenuItem, Long>{
     boolean existsByNameIgnoreCaseAndCategory(String name, Category category);
     List<MenuItem> findByCategory(Category category);
     Optional<MenuItem> findByIdAndCategory(Long id, Category category);
     List<MenuItem> findByCategory_Restaurant(Restaurant restaurant);
+    List<MenuItem> findByCategoryAndIsAvailableTrue(Category category);
 }
