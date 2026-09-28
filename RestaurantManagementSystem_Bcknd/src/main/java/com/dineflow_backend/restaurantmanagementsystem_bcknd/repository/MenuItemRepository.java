@@ -15,4 +15,9 @@ public interface MenuItemRepository extends JpaRepository<MenuItem, Long>{
     Optional<MenuItem> findByIdAndCategory(Long id, Category category);
     List<MenuItem> findByCategory_Restaurant(Restaurant restaurant);
     List<MenuItem> findByCategoryAndIsAvailableTrue(Category category);
+
+
+    //Dashboard required .........
+    long countByCategory_Restaurant(Restaurant restaurant);
+    //Total menu items belong to the restaurant and MenuItem --> Category --> Restaurant
 }
