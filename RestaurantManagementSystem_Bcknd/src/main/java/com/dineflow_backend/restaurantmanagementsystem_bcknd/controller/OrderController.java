@@ -34,10 +34,28 @@ public class OrderController {
 
     @GetMapping("/public/orders/{orderId}")
     public ResponseEntity<OrderResponse> getOrderById(
+            @PathVariable Long orderId,
+            @RequestParam Long sessionId) {
+
+        return ResponseEntity.ok(
+                orderService.getOrderById(
+                        orderId,
+                        sessionId
+                )
+        );
+    }
+
+    @GetMapping("/owner/orders/{orderId}")
+    public ResponseEntity<OrderResponse> getOwnerOrderById(
             @PathVariable Long orderId) {
 
-        return ResponseEntity.ok(orderService.getOrderById(orderId));
+        OrderResponse response =
+                orderService.getOwnerOrderById(orderId);
+
+        return ResponseEntity.ok(response);
     }
+
+
 
     @PatchMapping("/orders/{orderId}/status")
     public ResponseEntity<OrderResponse> updateOrderStatus(
@@ -72,6 +90,15 @@ public class OrderController {
 
         List<OrderResponse> orders =
                 orderService.getActiveOrdersForOwner();
+
+        return ResponseEntity.ok(orders);
+    }
+
+    @GetMapping("/owner/orders/today")
+    public ResponseEntity<List<OrderResponse>> getTodayOrdersForOwner() {
+
+        List<OrderResponse> orders =
+                orderService.getTodayOrdersForOwner();
 
         return ResponseEntity.ok(orders);
     }

@@ -12,7 +12,9 @@ public interface OrderService {
 
     List<OrderResponse> getOrderBySession(Long sessionId);
 
-    OrderResponse getOrderById(Long orderId);
+    OrderResponse getOrderById(Long orderId, Long sessionId);       //To be modified for secure customer side.
+
+    OrderResponse getOwnerOrderById(Long orderId);      // get Single order details for owner side.
 
     OrderResponse updateOrderStatus(Long orderId, OrderStatus status);
 
@@ -21,5 +23,7 @@ public interface OrderService {
     List<OrderResponse> getOwnerOrdersByStatus(OrderStatus status);
 
     List<OrderResponse> getActiveOrdersForOwner();
+
+    List<OrderResponse> getTodayOrdersForOwner();
 
 }

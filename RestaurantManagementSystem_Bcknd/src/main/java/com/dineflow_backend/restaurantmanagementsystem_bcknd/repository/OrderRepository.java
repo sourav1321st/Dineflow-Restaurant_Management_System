@@ -6,6 +6,7 @@ import com.dineflow_backend.restaurantmanagementsystem_bcknd.entity.OrderStatus;
 import com.dineflow_backend.restaurantmanagementsystem_bcknd.entity.Restaurant;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
@@ -28,4 +29,10 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     List<Order> findByDiningSession_RestaurantTable_RestaurantAndStatusIn(Restaurant restaurant, List<OrderStatus> statuses);
     // Filter by active orders.
+
+    List<Order> findByDiningSession_RestaurantTable_RestaurantAndOrderedAtGreaterThanEqualAndOrderedAtLessThan(
+            Restaurant restaurant,
+            LocalDateTime startOfDay,
+            LocalDateTime endOfDay
+    );
 }

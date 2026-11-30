@@ -18,12 +18,14 @@ import com.dineflow_backend.restaurantmanagementsystem_bcknd.repository.OrderRep
 import com.dineflow_backend.restaurantmanagementsystem_bcknd.repository.RestaurantRepository;
 import com.dineflow_backend.restaurantmanagementsystem_bcknd.service.OrderService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -145,12 +147,58 @@ public class OrderServiceImpl implements OrderService {
     // =========================================================
 
     @Override
-    public OrderResponse getOrderById(Long orderId) {
+    public OrderResponse getOrderById(
+            Long orderId,
+            Long sessionId) {
 
         Order order =
                 orderRepository.findById(orderId)
                         .orElseThrow(() ->
-                                new RuntimeException("Order not found"));
+                                new RuntimeException(
+                                        "Order not found"
+                                ));
+
+        if (!order.getDiningSession()
+                .getId()
+                .equals(sessionId)) {
+
+            throw new RuntimeException(
+                    "You are not allowed to view this order"
+            );
+        }
+
+        return mapToResponse(order);
+    }
+
+    // =========================================================
+    // GET SINGLE ORDER DETAILS BY ID FOR OWNER SIDE.
+    // =========================================================
+
+    @Override
+    public OrderResponse getOwnerOrderById(Long orderId) {
+
+        Order order =
+                orderRepository.findById(orderId)
+                        .orElseThrow(() ->
+                                new RuntimeException(
+                                        "Order not found"
+                                ));
+
+        Restaurant currentRestaurant =
+                getCurrentRestaurant();
+
+        Restaurant orderRestaurant =
+                order.getDiningSession()
+                        .getRestaurantTable()
+                        .getRestaurant();
+
+        if (!orderRestaurant.getId()
+                .equals(currentRestaurant.getId())) {
+
+            throw new AccessDeniedException(
+                    "You are not allowed to view this order"
+            );
+        }
 
         return mapToResponse(order);
     }
@@ -276,6 +324,37 @@ public class OrderServiceImpl implements OrderService {
                         .findByDiningSession_RestaurantTable_RestaurantAndStatusIn(
                                 currentRestaurant,
                                 activeStatuses
+                        );
+
+        return orders.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    // =========================================================
+    // GET ALL ORDERS OF TODAY FOR THE OWNERS.
+    // =========================================================
+
+    @Override
+    public List<OrderResponse> getTodayOrdersForOwner() {
+
+        Restaurant currentRestaurant =
+                getCurrentRestaurant();
+
+        LocalDate today = LocalDate.now();
+
+        LocalDateTime startOfDay =
+                today.atStartOfDay();
+
+        LocalDateTime endOfDay =
+                today.plusDays(1).atStartOfDay();
+
+        List<Order> orders =
+                orderRepository
+                        .findByDiningSession_RestaurantTable_RestaurantAndOrderedAtGreaterThanEqualAndOrderedAtLessThan(
+                                currentRestaurant,
+                                startOfDay,
+                                endOfDay
                         );
 
         return orders.stream()
