@@ -1,0 +1,33 @@
+## Backend RestaurantManagementSystem_Bcknd
+.mvn/
+application.properties
+.gitattributes
+mvnw
+mvnw.cmd
+HELP.md
+
+## Frontend RestaurantManagementSystem_Fntnd
+Reactjs
+
+target/
+
+!.mvn/wrapper/maven-wrapper.jar
+
+!**/src/main/**/target/
+
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/
+
+### Mac ###
+.DS_Store
+
+### Logs ###
+*.log
