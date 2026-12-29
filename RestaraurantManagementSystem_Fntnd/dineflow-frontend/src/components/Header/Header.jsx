@@ -1,11 +1,13 @@
 
-
+import useAuth from "../../features/auth/context/useAuth";
 
 function Header() {
+
+    const { restaurant } = useAuth();
     return (
         <header>
             <h1>DineFlow</h1>
-            <p>Restaurant Management System</p>
+            <p>{restaurant?.restaurantName}</p>
         </header>
     );
 }

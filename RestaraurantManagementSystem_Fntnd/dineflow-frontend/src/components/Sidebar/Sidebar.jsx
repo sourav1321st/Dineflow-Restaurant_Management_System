@@ -1,5 +1,6 @@
 import SidebarItem from './SidebarItem.jsx';
 import './Sidebar.css';
+import useAuth from "../../features/auth/context/useAuth";
 
 const navigationItems = [
     { id: 1, label: "Dashboard", path: "/dashboard" },
@@ -11,6 +12,8 @@ const navigationItems = [
 ];
 
 function Sidebar() {
+
+    const { logout } = useAuth();
 
     return (
         <aside className="sidebar">
@@ -35,7 +38,11 @@ function Sidebar() {
 
             </nav>
 
-            <button className="sidebar-logout">
+            <button
+                type="button"
+                className="sidebar-logout"
+                onClick={logout}
+            >
                 Logout
             </button>
 
