@@ -1,0 +1,15 @@
+import { Navigate, Outlet } from "react-router";
+import useAuth from "../features/auth/context/useAuth";
+
+function PublicRoute() {
+
+    const { isAuthenticated } = useAuth();
+
+    if (isAuthenticated) {
+        return <Navigate to="/dashboard" replace />;
+    }
+
+    return <Outlet />;
+}
+
+export default PublicRoute;
